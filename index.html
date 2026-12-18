@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta
+      name="description"
+      content="WIREJACK: SECTOR 9 — Playable procedural WebXR cyberpunk action vertical slice set in The Sump."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050508'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%2300f0ff' stroke-width='3'/%3E%3Cpath d='M8 22L16 8l8 14h-5l-3-6-3 6z' fill='%23ff2288'/%3E%3C/svg%3E"
+    />
+    <title>WIREJACK: SECTOR 9 // THE SUMP</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="hud-overlay">
+      <!-- Entry / Mode Select Panel -->
+      <section id="entry-panel" class="ink-panel" aria-label="Wirejack Launch Controls">
+        <div class="panel-header">
+          <span class="sector-tag">VEXCORP GRID // SECTOR 9</span>
+          <h1>WIREJACK: SECTOR 9</h1>
+          <p class="subtitle">
+            Heavy-ink WebXR vertical slice set in <strong>The Sump</strong>. Grapple rooftops,
+            parry plasma bolts, shatter 3 shield pylons, and breach the Signal Node.
+          </p>
+        </div>
+
+        <div class="launch-actions">
+          <button id="start-desktop-btn" class="ink-btn primary-btn" type="button">
+            Start Desktop Test
+          </button>
+          <div id="vr-button-slot"></div>
+        </div>
+        <p id="vr-status-note" class="vr-status-note" aria-live="polite">
+          Checking Meta Quest WebXR availability...
+        </p>
+
+        <div class="controls-grid">
+          <div class="controls-block">
+            <h2>Desktop Controls</h2>
+            <ul>
+              <li><kbd>WASD</kbd> Move &middot; <kbd>SPACE</kbd> Jump</li>
+              <li><kbd>MOUSE</kbd> Look (PointerLock / Drag)</li>
+              <li><kbd>LMB</kbd> Fire Rail-Pistol / Swing Cleaver</li>
+              <li><kbd>RMB</kbd> Hold Mag-Grapple Tether</li>
+              <li><kbd>Q</kbd> Toggle Tool &middot; <kbd>F</kbd> Hold Holo-Shield</li>
+              <li><kbd>R</kbd> Restart / Blackout Protocol</li>
+            </ul>
+          </div>
+          <div class="controls-block">
+            <h2>Meta Quest WebXR Controls</h2>
+            <ul>
+              <li><kbd>L-STICK</kbd> Move &middot; <kbd>R-STICK</kbd> 45&deg; Snap &middot; <kbd>B</kbd> Jump</li>
+              <li><kbd>L-TRIG</kbd> Aim &amp; Hold Mag-Grapple</li>
+              <li><kbd>L-GRIP</kbd> Project Left-Arm Holo-Buckler</li>
+              <li><kbd>R-TRIG</kbd> Rail-Pistol &middot; <kbd>SWING</kbd> Plasma Cleaver</li>
+              <li><kbd>A</kbd> / <kbd>FLICK</kbd> Toggle Tool &middot; <kbd>X / Y</kbd> Reboot / Blackout</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Desktop HUD -->
+      <div id="desktop-hud" class="hidden">
+        <aside id="tactical-strip" class="ink-panel compact">
+          <div class="stat-row">
+            <span class="stat-label">NEURAL INTEGRITY</span>
+            <span id="hud-integrity-val" class="stat-value">100%</span>
+          </div>
+          <div class="integrity-track">
+            <div id="hud-integrity-bar" class="integrity-fill"></div>
+          </div>
+
+          <div class="stat-grid">
+            <div>
+              <span class="stat-label">TOOL [Q]</span>
+              <span id="hud-weapon" class="stat-value cyan">RAIL-PISTOL</span>
+            </div>
+            <div>
+              <span class="stat-label">SHIELD PYLONS</span>
+              <span id="hud-pylons" class="stat-value magenta">3 / 3</span>
+            </div>
+            <div>
+              <span class="stat-label">SCORE</span>
+              <span id="hud-score" class="stat-value amber">0</span>
+            </div>
+            <div>
+              <span class="stat-label">PROTOCOL</span>
+              <span id="hud-phase" class="stat-value">BREACH</span>
+            </div>
+          </div>
+
+          <div id="hud-objective" class="objective-line">
+            DESTROY 3 SHIELD PYLONS TO DROP BARRIER
+          </div>
+          <div id="hud-overclocks" class="overclock-line hidden"></div>
+        </aside>
+
+        <div id="reticle" aria-hidden="true">
+          <div class="reticle-dot"></div>
+          <div id="reticle-grapple" class="reticle-grapple"></div>
+          <div id="reticle-shield-ind" class="reticle-shield">SHIELD ACTIVE</div>
+        </div>
+
+        <div id="top-right-controls">
+          <button id="audio-toggle-btn" class="ink-btn small-btn" type="button">AUDIO: ON</button>
+          <button id="pause-menu-btn" class="ink-btn small-btn" type="button">MENU [ESC]</button>
+        </div>
+
+        <div id="hud-banner" class="ink-panel banner hidden">
+          <div id="hud-banner-title" class="banner-title"></div>
+          <div id="hud-banner-sub" class="banner-sub"></div>
+          <div id="hud-banner-actions" class="banner-actions hidden">
+            <button id="endless-launch-btn" class="ink-btn primary-btn" type="button">
+              Launch Blackout Protocol (Endless)
+            </button>
+            <button id="restart-btn" class="ink-btn secondary-btn" type="button">
+              Restart Sector 9 [R]
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# VM home dotfiles when workspace root is $HOME
+.android/
+.cache/
+.config/
+.gemini/
+.gradle/
+.local/
+.npm/
+.bash_logout
+.bashrc
+.gitconfig
+.profile
