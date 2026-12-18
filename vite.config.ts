@@ -1,9 +1,8 @@
-import basicSsl from '@vitejs/plugin-basic-ssl';
 import { defineConfig } from 'vitest/config';
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig({
   base: './',
-  plugins: mode === 'quest' ? [basicSsl()] : [],
+  plugins: [],
   server: {
     host: true,
     port: 5173
@@ -12,4 +11,4 @@ export default defineConfig(({ mode }) => ({
     environment: 'node',
     include: ['tests/**/*.test.ts']
   }
-}));
+});
