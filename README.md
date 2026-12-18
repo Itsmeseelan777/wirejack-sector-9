@@ -2,7 +2,7 @@
 
 Playable 100% procedural WebXR cyberpunk action vertical slice set in **The Sump**, built with Vite, TypeScript, Three.js, and Web Audio API.
 
-- **Live HTTPS URL (Meta Quest & Desktop):** `https://itsmeseelan777.github.io/wirejack-sector-9/`
+- **GitHub Pages HTTPS URL:** `https://itsmeseelan777.github.io/wirejack-sector-9/`
 
 ## Controls
 
@@ -23,9 +23,21 @@ Playable 100% procedural WebXR cyberpunk action vertical slice set in **The Sump
 - **`RMB`:** Hold Mag-Grapple
 - **`Q`:** Toggle Tool · **`F`:** Hold Holo-Shield · **`R`:** Restart / Blackout Protocol
 
-## Updating & Deploying
+## Cloudflare Pages Deployment (`*.pages.dev`)
 
-Every commit pushed to `main` automatically runs `npm test`, `npm run build`, and deploys `dist/` to GitHub Pages via `.github/workflows/deploy.yml`.
+This repository includes `public/_headers` (for WebXR `xr-spatial-tracking` policy and cache control) and `base: './'` in `vite.config.ts` so it deploys cleanly on **Cloudflare Pages**:
+
+1. In Cloudflare Dashboard, open **Workers & Pages → Create → Pages → Connect to Git**.
+2. Select `Itsmeseelan777/wirejack-sector-9` (production branch `main`).
+3. Set **Build command** to `npm run build` and **Build output directory** to `dist`.
+4. To reroute a path (or root) on your `.pages.dev` domain to another HTTPS link, add `public/_redirects`, e.g.:
+   ```text
+   /play  https://itsmeseelan777.github.io/wirejack-sector-9/  302
+   ```
+
+## Updating & Local Development
+
+Every commit pushed to `main` automatically runs `npm test`, `npm run build`, and updates GitHub Pages (and Cloudflare Pages once connected).
 
 ```bash
 # Local desktop / USB ADB reverse dev server (http://localhost:5173)
